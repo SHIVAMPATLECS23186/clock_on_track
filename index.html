@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horse Animation Clock</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+      font-family: 'Courier New', monospace;
+    }
+
+    #clock {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+
+    #animation {
+      width: 300px;
+      height: 300px;
+    }
+
+    #animation img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @media (max-width: 600px) {
+      #clock {
+        font-size: 24px;
+      }
+
+      #animation {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="clock">00:00:00 AM</div>
+
+  <div id="animation">
+    <img id="horse" src="i1.png" alt="Horse Animation Frame">
+  </div>
+
+  <script>
+    // TIME CLOCK DISPLAY
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+
+      hours = hours % 12;
+      hours = hours ? hours : 12; // 12-hour format
+
+      const timeString = `${String(hours).padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+      document.getElementById('clock').textContent = timeString;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // Initial call
+
+    // HORSE IMAGE FRAME ANIMATION
+    let currentFrame = 1;
+    const totalFrames = 12;
+
+    function animateHorse() {
+      currentFrame = (currentFrame % totalFrames) + 1;
+      document.getElementById('horse').src = `i${currentFrame}.png`;
+    }
+
+    // 12 FPS animation (adjust speed here)
+    setInterval(animateHorse, 100);
+  </script>
+
+</body>
+</html>
